@@ -33,7 +33,7 @@ public class ApplicationController {
             String purchaseAmount = inputView.readPurchaseAmount();
 
             try {
-                parsedPurchaseAmount = inputParser.parsePurchaseAmount(purchaseAmount);
+                parsedPurchaseAmount = inputParser.parseNumberInput(purchaseAmount);
 
                 if (userInputValidator.validatePurchaseAmount(parsedPurchaseAmount)) {
                     int lottoCount = parsedPurchaseAmount / 1000;
@@ -75,7 +75,7 @@ public class ApplicationController {
             String bonusNumber = inputView.readBonusNumber();
 
             try {
-                parsedBonusNumber = inputParser.parseBonusNumber(bonusNumber);
+                parsedBonusNumber = inputParser.parseNumberInput(bonusNumber);
 
                 if (userInputValidator.validateBonusNumber(parsedBonusNumber)) {
                     lottoService.generateWinnerNumber(parsedWinnerNumber, parsedBonusNumber);
